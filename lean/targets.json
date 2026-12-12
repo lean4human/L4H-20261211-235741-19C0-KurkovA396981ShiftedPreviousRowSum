@@ -24,6 +24,30 @@
           "value": "该恒等式通过对前一行指定列的项取部分和，给出任意正行的全部项。"
         }
       },
+      "review": {
+        "boundary_cases": "The origin belongs to the zeroth row and has value one. Column zero in every positive row has value zero and yields an empty sum. The first positive row uses the zeroth row.",
+        "correspondence": {
+          "conclusion": "Every such array has each indicated entry equal to the unweighted sum of previous row entries at the shifted columns, including both endpoints.",
+          "correspondence": "Minimality recovers the strict lower triangular bound. The natural number guards preserve the source subtractions, and the closed interval preserves the two endpoints of the sum.",
+          "definitions": "The block index is the least natural witness of the upper triangular bound. The array predicate combines the two boundary conditions with the recurrence on positive rows and columns.",
+          "hypotheses": "The sum identity is required for a lawful natural valued array, a positive row, and an arbitrary natural column.",
+          "reviewer": "site-review-XlDExBbNuNiGseLKdrNs4UzrE9vqrwAIpr-s5stOBd0",
+          "scope": "The target includes existence of the defined array and formalizes the full second conjecture. Kurkov’s other numbered conjectures request different identities.",
+          "source_statement": "The frozen manuscript states the second conjecture in the formulas of Kurkov’s entry and gives the defining recurrence from the heading of the entry."
+        },
+        "dependencies": "The Lean target imports Mathlib for natural arithmetic and finite intervals and sums. The entry cites the sequence of triangular blocks, and the target expresses that shift internally.",
+        "domains": "Rows, columns, summation indices, block indices, and array entries are natural numbers. The row in the conjecture and the indices used for the block shift are positive.",
+        "evidence": {
+          "audit_sha256": "05f8ae56138f644b4ea08be827abe955052c55f1b628a39bee1fbf6f50d322b6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4a24018f26ebd17c048d74f141567cf662be88ebc20870046e7516cfdeb94fd9"
+        },
+        "nonvacuity": "Existence is an explicit conjunct. In each recurrence call the row decreases or the row stays fixed and the column decreases, so the boundary values determine an array.",
+        "preparer": "site-publication-3bda91d725fe183fcb78d589f5536e8b077ec4de",
+        "reviewer": "site-review-XlDExBbNuNiGseLKdrNs4UzrE9vqrwAIpr-s5stOBd0",
+        "source_sha256": "7f60105a0effdc250c9fc97b75a6b2d5e47851a71a42dfc9dca4aeaef915d888",
+        "target_digest": "e2910d2102cb849146b361ef7bfd12f064d82c32c907d3afa80c06bd199a67c1"
+      },
       "source": {
         "authors": [
           "Mikhail Kurkov"
@@ -34,7 +58,7 @@
         "revision": "3bda91d725fe183fcb78d589f5536e8b077ec4de",
         "sha256": "7f60105a0effdc250c9fc97b75a6b2d5e47851a71a42dfc9dca4aeaef915d888"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e2910d2102cb849146b361ef7bfd12f064d82c32c907d3afa80c06bd199a67c1"
     }
   }
