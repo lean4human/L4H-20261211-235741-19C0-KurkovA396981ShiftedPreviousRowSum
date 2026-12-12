@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At a triangular endpoint the upper inequality is attained and the strict lower inequality assigns that endpoint to just one block. The totalized zero index is unused.",
+      "clause": "positive-index-shift",
+      "conclusion": "The least natural witness in the Lean definition gives the source sequence at each positive index.",
+      "definitions": "The least natural number meeting the upper inequality also satisfies the strict lower inequality by minimality. The strictly increasing triangular endpoints give uniqueness.",
+      "dependencies": "The definition uses the least natural witness and ordinary arithmetic on natural numbers. The sequence is identified in the source by its triangular blocks.",
+      "hypotheses": "Only positive indices occur in the guarded recurrence and within summation intervals starting at one.",
+      "nonvacuity": "Twice the index witnesses the upper bound for every natural index. A positive index rules out zero as the least witness.",
+      "quantifiers": "For every positive natural index the source specifies exactly one positive block number.",
+      "scope_and_credit": "The sequence comes from the original entry and its link to the sequence in which each positive integer occurs that many times.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the origin the zeroth row supplies the value one. The zeroth column condition applies in positive rows.",
+      "clause": "zeroth-row",
+      "conclusion": "Every entry of the zeroth row is one, as specified in the original entry heading.",
+      "definitions": "The array takes a natural row index and a natural column index and returns a natural value.",
+      "dependencies": "This clause uses only the natural valued array and the numeral one.",
+      "hypotheses": "The row index is fixed at zero and the column can be any natural number.",
+      "nonvacuity": "The zeroth row prescription gives a value at every natural column before recursion on positive rows.",
+      "quantifiers": "The zeroth row condition ranges over every natural column, including the zeroth column.",
+      "scope_and_credit": "The row initialization comes from the heading of the entry authored by Mikhail Kurkov.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Row one is included, and at column zero the conjectural sum is empty in every positive row.",
+      "clause": "zeroth-column",
+      "conclusion": "The entry at column zero in every positive row equals zero, as required by the entry heading.",
+      "definitions": "This is the zeroth column of the same array used in the recurrence and conjecture.",
+      "dependencies": "The zero column condition uses natural numbers and supplies the left side of the empty sum case.",
+      "hypotheses": "The row must be positive and the column is fixed at zero.",
+      "nonvacuity": "The boundary supplies the base value for recursion in each positive row and agrees with the separate origin value.",
+      "quantifiers": "The column condition ranges over every positive natural row.",
+      "scope_and_credit": "The column initialization follows the source convention of zero to a positive power.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The block index is positive and at most the column since the column itself satisfies the upper bound. All displayed subtractions therefore have their ordinary values.",
+      "clause": "positive-row-and-column-recurrence",
+      "conclusion": "Lean preserves the addition and multiplication, the unshifted previous row column, and the source coefficient.",
+      "definitions": "The first term uses the same row and the column reduced by the block index. The second multiplies the previous row entry in the same column by the stated coefficient.",
+      "dependencies": "The current row term uses a smaller column and the other term uses the preceding row. Both use natural arithmetic.",
+      "hypotheses": "The two guards express exactly the positive row and positive column conditions for the recurrence.",
+      "nonvacuity": "The two dependency coordinates precede the current coordinate in lexicographic order, which permits recursive array construction.",
+      "quantifiers": "The recurrence ranges over all natural row and column pairs with both coordinates positive.",
+      "scope_and_credit": "The defining recurrence is in the entry heading. The Maple example uses the same two recursion branches for positive indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zeroth row includes the origin, the remaining zeroth column entries have positive row index, and all other cells use the recurrence.",
+      "clause": "existence-of-the-defined-array",
+      "conclusion": "The explicit existence conjunct accounts for the source treating the recursively defined array as an object.",
+      "definitions": "The predicate collects both boundary values and the positive row and positive column recurrence.",
+      "dependencies": "This obligation depends on positivity of the block index, the two compatible boundary clauses, and the direction of the recurrence dependencies.",
+      "hypotheses": "The witness obeys precisely the defining equations in the excerpt and the continuation of that sentence.",
+      "nonvacuity": "The recurrence defines a value at each pair by lexicographic recursion. Its strict descent and disjoint base cases also give uniqueness by induction.",
+      "quantifiers": "The left conjunct asks for at least one natural valued array on all natural index pairs.",
+      "scope_and_credit": "Existence is part of formalizing the array presupposed in the entry heading. The statement of the conjecture supplies the separate sum obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero gives an empty interval and both sides are zero. Row one uses the all ones zeroth row.",
+      "clause": "shifted-previous-row-sum",
+      "conclusion": "The current cell equals the sum over the closed natural interval from one through the column, with no weights.",
+      "definitions": "The summand is evaluated in the previous row at the summation index increased by its own block index.",
+      "dependencies": "The finite sum is over a closed natural interval. Its terms depend on the array and on the block sequence at positive indices.",
+      "hypotheses": "The array satisfies the defining equations and the row is positive. The column ranges over all naturals.",
+      "nonvacuity": "The target separately requires a lawful array to exist and includes the positive first row and every natural column.",
+      "quantifiers": "For every lawful natural valued array the formula applies to every positive row and every nonnegative column.",
+      "scope_and_credit": "This is Kurkov’s separately numbered second conjecture in the entry. The factorial weighted identity belongs to the first conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4a24018f26ebd17c048d74f141567cf662be88ebc20870046e7516cfdeb94fd9",
+  "repository": "lean4human/L4H-20261211-235741-19C0-KurkovA396981ShiftedPreviousRowSum",
+  "reviewer_operation": "site-review-XlDExBbNuNiGseLKdrNs4UzrE9vqrwAIpr-s5stOBd0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original entry heading gives the two array boundaries and the positive row and column recurrence. The formula section identifies the block shift and states the unweighted previous row sum for every positive row. The frozen manuscript includes all of these conditions and spells out the zero column case. The Lean proposition includes both existence of the array specified by those conditions and the identity for all lawful arrays, positive rows, and natural columns. The inclusive finite interval retains both summation endpoints and is empty at column zero. The separately numbered factorial and diagonal identities pose distinct questions.",
+  "source_digest": "7f60105a0effdc250c9fc97b75a6b2d5e47851a71a42dfc9dca4aeaef915d888",
+  "target_id": "proposition"
+}
