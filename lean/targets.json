@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-235741-19C0-KurkovA396981ShiftedPreviousRowSum",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove that for every integer $n\\ge 1$ and every integer $k\\ge 0$,\n\n$$A(n,k)=\\sum_{j=1}^{k} A(n-1,j+f(j)).$$\n\nFor $k=0$ the sum is empty and has value zero.",
+          "title": "Kurkov’s conjecture on shifted sums of the previous row of OEIS A396981",
+          "value": "The identity gives the entire positive row by taking partial sums of entries in specified columns of the previous row."
+        },
+        "zh": {
+          "statement": "证明对每个整数 $n\\ge 1$ 和每个整数 $k\\ge 0$，都有\n\n$$A(n,k)=\\sum_{j=1}^{k} A(n-1,j+f(j)).$$\n\n当 $k=0$ 时，右端为空和，值为零。",
+          "title": "库尔科夫关于 OEIS A396981 的前一行移位求和猜想",
+          "value": "该恒等式通过对前一行指定列的项取部分和，给出任意正行的全部项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mikhail Kurkov"
+        ],
+        "locator": "Conjecture Two in the formula section of OEIS entry A396981 and the array definition in its heading.",
+        "path": "README.md",
+        "prior_credit": "Mikhail Kurkov posed the conjecture in his entry for The On-Line Encyclopedia of Integer Sequences, published by the OEIS Foundation.",
+        "revision": "3bda91d725fe183fcb78d589f5536e8b077ec4de",
+        "sha256": "7f60105a0effdc250c9fc97b75a6b2d5e47851a71a42dfc9dca4aeaef915d888"
+      },
+      "state": "preparing",
+      "target_digest": "e2910d2102cb849146b361ef7bfd12f064d82c32c907d3afa80c06bd199a67c1"
+    }
+  }
 }
